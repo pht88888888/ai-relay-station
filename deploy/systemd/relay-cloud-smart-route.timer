@@ -1,0 +1,10 @@
+[Unit]
+Description=Run relay-cloud smart route every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=60
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

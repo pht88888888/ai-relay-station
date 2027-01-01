@@ -1,0 +1,32 @@
+[Unit]
+Description=Relay API Gateway (啾灵 · green 槽位 :3001)
+Documentation=https://api.jiulingssh.xyz
+After=network-online.target
+Wants=network-online.target
+# 与 green 槽位互斥：同一时刻只有一个槽位对外服务，
+# 但两个单元可以同时存在（蓝绿切换时短暂共存）。
+Conflicts=
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/relay
+ExecStart=/opt/relay/bin/relay-green --listen 127.0.0.1:3001 --db /opt/relay/data/relay.db --log-json
+Restart=always
+RestartSec=2
+LimitNOFILE=1048576
+TasksMax=8192
+
+# 退出时优雅排空结算队列与在途请求
+KillSignal=SIGTERM
+TimeoutStopSec=25
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=false
+ReadWritePaths=/opt/relay/data
+
+[Install]
+WantedBy=multi-user.target

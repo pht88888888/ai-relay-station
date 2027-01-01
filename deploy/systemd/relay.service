@@ -1,0 +1,31 @@
+[Unit]
+Description=Relay API Gateway (自研中转站)
+Documentation=https://api.jiulingssh.xyz
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/relay
+ExecStart=/opt/relay/bin/relay --listen 127.0.0.1:3000 --db /opt/relay/data/relay.db --log-json
+Restart=always
+RestartSec=2
+LimitNOFILE=1048576
+# 上游请求可能长时间保持连接，给足句柄
+TasksMax=8192
+
+# 退出时优雅排空结算队列
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+# 基础加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=false
+ReadWritePaths=/opt/relay/data
+
+[Install]
+WantedBy=multi-user.target

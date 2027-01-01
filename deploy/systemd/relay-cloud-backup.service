@@ -1,0 +1,10 @@
+[Unit]
+Description=Relay 副本数据库每日备份
+After=network-online.target
+RequiresMountsFor=/mnt/data
+
+[Service]
+Type=oneshot
+ExecStart=/mnt/data/relay-workspace/ops/backup-db.sh
+Nice=10
+IOSchedulingClass=idle

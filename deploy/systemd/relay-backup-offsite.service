@@ -1,0 +1,12 @@
+[Unit]
+Description=Relay 异地备份（数据库 + 仓库快照 + 配置 → 踏板机 hk2）
+Documentation=https://api.jiulingssh.xyz
+After=network-online.target relay-backup.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/root/relay-workspace/ops/backup-offsite.sh
+TimeoutStartSec=1800
+Nice=10
+IOSchedulingClass=idle

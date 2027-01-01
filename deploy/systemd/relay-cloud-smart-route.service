@@ -1,0 +1,8 @@
+[Unit]
+Description=Relay 副本 smart route (direct vs pedal)
+After=network-online.target
+RequiresMountsFor=/mnt/data
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /mnt/data/relay-workspace/ops/smart-route.py

@@ -1,0 +1,43 @@
+[Unit]
+Description=Relay outbound verification mail worker
+After=network-online.target postfix.service opendkim.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+DynamicUser=yes
+StateDirectory=relay-post
+StateDirectoryMode=0700
+WorkingDirectory=/opt/apps/relay-post
+LoadCredentialEncrypted=relay-post:/etc/credstore.encrypted/relay-post
+ExecStart=/usr/bin/python3 -I -B /opt/apps/relay-post/relay_post.py
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost <BUILD_IP>/32
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=96M
+CPUQuota=30%
+TasksMax=16
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

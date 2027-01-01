@@ -1,0 +1,30 @@
+[Unit]
+Description=Relay API Gateway (啾灵云 · green 槽位 :3101)
+Documentation=https://api.jiuling.cloud
+After=network-online.target
+RequiresMountsFor=/mnt/data
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/mnt/data/relay
+Environment=RELAY_FINANCE_OLD_DB=/opt/relay-old/relay.db
+ExecStart=/mnt/data/relay/bin/relay-cloud-green --listen 127.0.0.1:3101 --db /mnt/data/relay/data/relay.db --log-json
+Restart=always
+RestartSec=2
+LimitNOFILE=1048576
+TasksMax=8192
+
+KillSignal=SIGTERM
+TimeoutStopSec=25
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=false
+ReadWritePaths=/mnt/data/relay/data
+
+[Install]
+WantedBy=multi-user.target

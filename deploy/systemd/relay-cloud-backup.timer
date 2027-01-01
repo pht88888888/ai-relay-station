@@ -1,0 +1,10 @@
+[Unit]
+Description=每天 04:10 备份 relay-cloud 数据库
+
+[Timer]
+OnCalendar=*-*-* 04:10:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

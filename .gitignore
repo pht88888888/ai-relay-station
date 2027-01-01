@@ -1,0 +1,32 @@
+# 构建产物
+build/
+app/dist/
+app/web/node_modules/
+
+# 运行时数据 / 备份 / 二进制
+data/
+*.db
+*.db-wal
+*.db-shm
+*.bak
+*.tgz
+
+# 密钥与本地缓存
+.env
+*.pem
+*.key
+secrets/
+upstream-creds.json
+tokens.json
+history.json
+
+# 杂项
+.DS_Store
+*.log
+__pycache__/
+
+# 日报产物（含经营数据，不入库）
+reports/
+
+# 临时产物（截图/像素图调试等）
+out/

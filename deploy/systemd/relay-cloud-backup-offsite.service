@@ -1,0 +1,13 @@
+[Unit]
+Description=Relay 副本异地备份（数据库 + 仓库快照 + 配置 → 踏板机 hk2）
+Documentation=https://api.jiuling.cloud
+After=network-online.target
+RequiresMountsFor=/mnt/data relay-cloud-backup.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/mnt/data/relay-workspace/ops/backup-offsite.sh
+TimeoutStartSec=1800
+Nice=10
+IOSchedulingClass=idle

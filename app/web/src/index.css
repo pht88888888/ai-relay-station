@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  /* Existing surfaces remain usable by every page and form. */
+  --color-ink-950: #f5f5fa;
+  --color-ink-900: #f7f8fc;
+  --color-ink-850: #ffffff;
+  --color-ink-800: #f1f1f8;
+  --color-ink-700: #e2e3ec;
+  --color-ink-600: #d3d5e0;
+  --color-ink-500: #999bad;
+  --color-strong: #141525;
+  --color-brand-300: #3654bb;
+  --color-fog-600: #566780;
+  --color-mint-300: #096b59;
+  --color-fog-100: #141525;
+  --color-fog-200: #25263a;
+  --color-fog-300: #3c3e52;
+  --color-fog-400: #4f5266;
+  --color-fog-500: #656879;
+  --color-brand-400: #5149d6;
+  --color-brand-500: #554fe2;
+  --color-brand-600: #463fc7;
+  --color-mint-400: #08795e;
+  --color-amber-400: #86550b;
+  --color-rose-400: #b53654;
+}
+
+:root {
+  color-scheme: light;
+  --radius: 12px;
+  --ease-out: cubic-bezier(.2,.75,.26,1);
+  --glass-border: #e2e3ec;
+  --glass-shadow: 0 2px 5px #182b4a05;
+  --paper: #fff;
+  --canvas: #f7f8fc;
+  /* Default art: landscape for the desktop shell, portrait for the mobile shell.
+     A user-uploaded wallpaper overrides this through --local-wallpaper. */
+  --site-wallpaper: url("/wallpaper-desktop.webp");
+  --wallpaper-scrim: linear-gradient(180deg, rgba(247, 250, 255, .30) 0%, rgba(241, 246, 254, .24) 26%, rgba(236, 242, 252, .20) 52%, rgba(231, 239, 250, .34) 100%);
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --site-wallpaper: url("/wallpaper-mobile.webp");
+    --wallpaper-scrim: linear-gradient(180deg, rgba(247, 250, 255, .28) 0%, rgba(241, 246, 254, .22) 22%, rgba(236, 242, 252, .18) 55%, rgba(230, 238, 250, .32) 100%);
+  }
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #f7f8fc;
+  color: var(--color-strong);
+  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#root { position: relative; isolation: isolate; }
+:focus-visible { outline: 2px solid #4863d9; outline-offset: 3px; }
+::selection { background: #d8e0ff; color: #192a71; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: #adbcd7b8; border: 2px solid transparent; background-clip: padding-box; border-radius: 16px; }
+::-webkit-scrollbar-thumb:hover { background-color: #8296ba; }
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--canvas);
+}
+.ambient-backdrop[data-mode="wallpaper"] {
+  background: linear-gradient(#f6f8ff77,#f6f8ff77), var(--local-wallpaper, var(--site-wallpaper)) center / cover;
+}
+#root:has([data-mode="wallpaper"]) {
+  --paper: #ffffffeb;
+  --glass-border: #d3ddea;
+}
+.glass-panel, .glass-solid {
+  background: var(--paper);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.glass-solid { background: white; }
+.tnum { font-variant-numeric: tabular-nums; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(.975); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes veil-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes shimmer { to { transform: translateX(100%); } }
+.anim-fade-up { animation: fade-up .32s var(--ease-out) backwards; }
+.anim-pop { animation: pop-in .24s var(--ease-out) backwards; }
+.anim-drawer { animation: drawer-in .25s var(--ease-out) backwards; }
+.anim-veil { animation: veil-in .22s ease backwards; }
+.skeleton { position: relative; overflow: hidden; background: #e3e9f5; border-radius: 8px; }
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.74), transparent);
+  animation: shimmer 1.45s ease-in-out 3;
+}
+
+.press { transition: transform .16s var(--ease-out), background-color .18s ease, border-color .18s ease, color .18s ease, opacity .18s ease, box-shadow .18s ease; }
+.press:active:not(:disabled) { transform: scale(.968); }
+button:not(:disabled), select:not(:disabled) { cursor: pointer; }
+.button-primary { background: var(--color-brand-500); box-shadow: 0 1px 2px #2646af22; }
+.button-primary:hover:not(:disabled) { background: var(--color-brand-600); }
+.ui-button { border-radius: 9px; }
+.field { border-radius: 9px; background-color: #fff; transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+.field:hover:not(:disabled) { border-color: #adbddb; }
+.field:focus { outline: none; background-color: #fff; border-color: #5a72dd; box-shadow: 0 0 0 3px #4b64d625; }
+select.field {
+  appearance: none;
+  padding-inline-end: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23546580' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .62rem center;
+}
+/* 表格正文自带一层浅底：壁纸再花，行列也不会透过单元格干扰读数。 */
+/* 统一「有实体感的卡片面」：浅色玻璃上必须有边界与投影，否则内容像浮在壁纸上 */
+.surface-card {
+  background: linear-gradient(178deg, #ffffffF2 0%, #f6f9ffe8 100%);
+  border: 1px solid #dae4f6;
+  box-shadow: 0 1px 2px #1b3a7a0f, 0 12px 28px -22px #1b3a7a52;
+}
+
+.console-table { border-collapse: separate; border-spacing: 0; }
+.console-table tbody tr > td { background-color: var(--paper); transition: background-color .18s ease; }
+.console-table tbody tr:not(:last-child) > td { border-bottom: 1px solid #7189b51f; }
+.console-table tbody tr:hover > td { background-color: #eff4ff; }
+
+/* Independent mobile shell; desktop keeps a constrained, keyboard-scrollable work area. */
+.relay-workspace { display:flex; flex:1 1 auto; min-width:0; min-height:0; overflow:hidden; }
+.relay-route { display:flex; flex-direction:column; width:100%; height:100%; min-width:0; min-height:0; }
+.relay-route > * { min-height:0; min-width:0; }
+/*
+ * 移动端兜底：页面里若放了固定高度的卡片/条带，内容会比视口高。
+ * 路由层允许纵向滚动，避免内容被 relay-workspace 的 overflow:hidden 裁掉。
+ * 桌面端仍保持「工作台内部各自滚动」的布局，不受影响。
+ */
+@media (max-width: 767px) {
+  .relay-route { overflow-y: auto; overscroll-behavior: contain; }
+}
+.relay-mobile-shell { --mobile-nav:62px; display:flex; flex-direction:column; height:100%; height:100dvh; overflow:hidden; }
+.relay-mobile-header {
+  display:flex; flex:none; justify-content:space-between; align-items:center; gap:8px;
+  /* 顶部只留一条渐隐的浅色晕，别再糊一块实心白条：状态栏/挖孔安全区那片会显得空 */
+  min-height:52px;
+  /* 浏览器里系统状态栏/挖孔由浏览器自己让位，不要再补一份安全区（否则顶部空一块）。
+     只有装成 PWA / 全屏时才需要 env()，见下方 @media。 */
+  padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));
+  background:var(--paper);
+  border-bottom:0;
+  position:relative; z-index:5;
+}
+.relay-mobile-shell .relay-workspace { padding:10px max(10px,env(safe-area-inset-right,0px)) 5px max(10px,env(safe-area-inset-left,0px)); }
+/* 仅「装到桌面 / 全屏」时让开刘海与状态栏，浏览器内不再留白 */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  .relay-mobile-header { padding-top: env(safe-area-inset-top, 0px); }
+  .relay-mobile-tabs { padding-bottom: calc(3px + env(safe-area-inset-bottom, 0px)); }
+}
+
+.relay-mobile-header > button { min-width:44px; min-height:44px; justify-content:center; touch-action:manipulation; }
+.relay-mobile-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); flex:none; min-height:calc(var(--mobile-nav) + env(safe-area-inset-bottom,0px)); align-items:center; padding:3px max(6px,env(safe-area-inset-right,0px)) calc(3px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px)); background:#f9fbffed; border-top:1px solid #bdcce38c; backdrop-filter: none; }
+.relay-mobile-tab { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; min-height:52px; border-radius:10px; color:var(--color-fog-400); font-size:11px; font-weight:550; line-height:1.1; touch-action:manipulation; }
+.relay-tab-icon { display:grid; place-items:center; width:43px; height:27px; border-radius:10px; }
+.relay-mobile-tab[aria-current=page], .relay-mobile-tab[data-current=true] { color:var(--color-brand-600); font-weight:720; }
+.relay-mobile-tab[aria-current=page] .relay-tab-icon, .relay-mobile-tab[data-current=true] .relay-tab-icon { background:#e4eaff; }
+.relay-mobile-tab:active .relay-tab-icon { background:#e4eaff; }
+.relay-mobile-tab:focus-visible { outline-offset:-2px; }
+.relay-sheet { max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px); border-radius:1.4rem 1.4rem 0 0; padding-bottom:env(safe-area-inset-bottom,0px); }
+.relay-sheet::before { content:""; width:30px; height:4px; flex:none; border-radius:10px; background:#abbad2; margin:8px auto 0; }
+.relay-sheet-list { display:grid; border:1px solid var(--color-ink-700); border-radius:12px; overflow:hidden; background:#ffffffa6; }
+.relay-sheet-row { display:flex; align-items:center; gap:10px; min-height:45px; padding:7px 12px; text-align:left; font-size:14px; font-weight:550; touch-action:manipulation; }
+.relay-sheet-row + .relay-sheet-row { border-top:1px solid var(--color-ink-700); }
+.relay-sheet-row:hover, .relay-sheet-row[aria-current=page] { background:var(--color-ink-800); }
+.relay-sheet-row:focus-visible { outline-offset:-2px; }
+.relay-page-heading { display:flex; align-items:center; justify-content:space-between; gap:8px 14px; flex-wrap:wrap; flex:none; padding:3px 2px; }
+.relay-page-heading > :first-child { flex:1 1 200px; }
+.relay-page-actions { flex:0 1 auto; }
+@media (max-width:767.98px) {
+  .relay-page-heading { padding-block:2px; }
+  .relay-page-description { max-width:35em; }
+  .relay-page-actions > button { min-height:42px; }
+}
+.relay-toasts { bottom:calc(16px + env(safe-area-inset-bottom,0px)); }
+@keyframes sheet-in { from { transform:translateY(100%); } to { transform:none; } }
+.anim-sheet { animation:sheet-in .24s var(--ease-out) backwards; }
+@media (max-width:767.98px) {
+  body:has(.relay-mobile-shell) .relay-toasts { bottom:calc(68px + env(safe-area-inset-bottom,0px)); }
+  body:has(.relay-mobile-shell) .relay-modal-frame { align-items:flex-end; padding:0; }
+  body:has(.relay-mobile-shell) .relay-modal-panel { max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px); border-radius:1.4rem 1.4rem 0 0; padding-bottom:env(safe-area-inset-bottom,0px); animation:sheet-in .24s var(--ease-out) backwards; }
+  body:has(.relay-mobile-shell) .relay-modal-panel:not(.relay-sheet)::before { content:""; width:30px; height:4px; flex:none; border-radius:10px; background:#abbad2; margin:8px auto 0; }
+  body:has(.relay-mobile-shell) :is(input:not([type=checkbox],[type=radio],[type=file]),textarea,select) { font-size:16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .skeleton::after { display: none; }
+  .press:active:not(:disabled) { transform: none; }
+}
+
+/* 移动端页头信息行：单行横滑，避免 wrap 出大片空白 */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* 横向滚动容器的边缘渐隐，提示「还能滑」 */
+.fade-x {
+  mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
+}
